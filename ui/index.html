@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="desk-token" content="__DESK_TOKEN__">
+  <title>TikTok LIVE TTS Desk</title>
+  <link rel="stylesheet" href="/desk.css">
+  <script type="module" src="/desk.js"></script>
+</head>
+<body>
+  <header class="shell masthead">
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><h1>TikTok LIVE TTS Desk</h1></div>
+    <button id="audio" class="button outline" type="button">Enable audio</button>
+  </header>
+  <main class="shell">
+    <section class="card connection" aria-labelledby="live-heading">
+      <div class="section-head"><h2 id="live-heading">TikTok LIVE</h2><span id="status" class="status" data-phase="offline">Offline</span></div>
+      <form id="connection-form" class="connection-form">
+        <label for="username">Creator username</label>
+        <div class="input-row"><div class="handle"><span aria-hidden="true">@</span><input id="username" required maxlength="25" placeholder="yourhandle" autocomplete="off"></div><button id="connect" class="button primary">Connect</button></div>
+      </form>
+      <p id="connection-detail" class="quiet" role="status">Enter your TikTok handle to connect.</p>
+      <p id="demo" class="quiet" hidden>Local test mode. Install the LIVE dependencies to connect to TikTok and check longer messages.</p>
+    </section>
+
+    <div class="columns">
+      <div class="stack">
+        <section class="card" aria-labelledby="filter-heading">
+          <div class="section-head"><h2 id="filter-heading">Chat filters</h2><span class="tag">English only</span></div>
+          <form id="settings" class="form-stack">
+            <label class="check"><input id="followers" type="checkbox" checked> Require viewers to follow you</label>
+            <label class="check"><input id="subscribers" type="checkbox"> Require a subscription for all speech</label>
+            <label for="default-voice">Voice for regular chat</label>
+            <select id="default-voice"><option value="system">System English</option></select>
+            <label for="blocked">Blocked words and phrases</label>
+            <textarea id="blocked" rows="5" maxlength="16000" spellcheck="false"></textarea>
+            <p class="quiet">One entry per line. The filter also checks common substitutions, spacing and sound-alikes.</p>
+            <details>
+              <summary>Local XTTS connection</summary>
+              <div class="engine-fields"><label for="xtts-port">Port<input id="xtts-port" type="number" value="5002" min="1" max="65535" required></label>
+              <label for="xtts-mode">Server type<select id="xtts-mode"><option value="coqui">Coqui TTS server</option><option value="api-server">xtts-api-server</option></select></label></div>
+            </details>
+            <button class="button outline" type="submit">Save filters and audio settings</button>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="test-heading">
+          <h2 id="test-heading">Test a chat message</h2>
+          <form id="test-form" class="form-stack">
+            <label for="test-text">Message</label>
+            <input id="test-text" value="Hello there!" maxlength="280" required>
+            <div class="choices"><label class="check"><input id="test-follower" type="checkbox" checked> Follower</label><label class="check"><input id="test-subscriber" type="checkbox"> Subscriber</label></div>
+            <button class="button outline" type="submit">Run test</button>
+            <output id="test-result" class="quiet" aria-live="polite"></output>
+          </form>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card" aria-labelledby="voice-heading">
+          <h2 id="voice-heading">Voice library</h2>
+          <p class="quiet">Viewers can switch voices for a message with <code>!voice &lt;id&gt; &lt;message&gt;</code>.</p>
+          <ul id="voice-list" class="voice-list"></ul>
+          <details id="voice-details">
+            <summary>Add a cloned voice</summary>
+            <form id="voice-form" class="form-stack">
+              <label for="voice-name">Voice name</label><input id="voice-name" maxlength="45" placeholder="Studio Voice" required>
+              <label for="voice-id">Voice ID</label><input id="voice-id" maxlength="24" pattern="[a-z0-9][a-z0-9\-]{0,23}" placeholder="studio" required>
+              <label for="clip">Reference recording</label><input id="clip" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.webm" required>
+              <p class="quiet">Use a clean 10-second clip of one person speaking. Clips at least six seconds long are accepted. The first 10 seconds are saved locally.</p>
+              <label class="check"><input id="voice-subscriber" type="checkbox"> Subscribers only</label>
+              <label class="check"><input id="consent" type="checkbox" required> I have permission to clone this voice</label>
+              <button class="button primary" type="submit">Save voice</button>
+            </form>
+          </details>
+        </section>
+
+        <section class="card" aria-labelledby="activity-heading">
+          <div class="section-head"><h2 id="activity-heading">Chat activity</h2><span id="queue" class="tag">0 queued</span></div>
+          <div class="stats"><div><strong id="passed">0</strong><span>Passed</span></div><div><strong id="skipped">0</strong><span>Skipped</span></div></div>
+          <p id="empty" class="quiet">Connect to a LIVE or run a chat test to see activity.</p>
+          <ol id="log" class="log" aria-label="Recent chat"></ol>
+        </section>
+      </div>
+    </div>
+    <p id="notice" class="notice" role="status" hidden></p>
+  </main>
+</body>
+</html>
